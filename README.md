@@ -91,8 +91,9 @@ Lab notes for Paper B (not `paper.pdf`): spec `-ub 1` 0.80×
 ## Citation
 
 Companion training paper: [arXiv:2608.18261](https://arxiv.org/abs/2608.18261).
-This measurement preprint has no arXiv id yet. GitHub citation metadata is
-in [`CITATION.cff`](CITATION.cff).
+This measurement preprint is the arXiv source in [`paper/paper.pdf`](paper/paper.pdf)
+(not Paper B). GitHub citation metadata is in [`CITATION.cff`](CITATION.cff).
+The arXiv id will be added here once the announcement is live.
 
 Author: Shriniwas Ramesh Suram
 ([ORCID 0009-0009-0452-9407](https://orcid.org/0009-0009-0452-9407)).

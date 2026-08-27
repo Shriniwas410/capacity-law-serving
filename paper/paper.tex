@@ -1,11 +1,7 @@
 \documentclass[11pt]{article}
-% Paper A --- measurement. Compile: tectonic paper.tex
-% Paper B (speculation/engine) is a local draft only --- not for arXiv until
-% 30B -v restores alpha and 235B beats F10b -ub 8 parity.
-% Paper B is not this paper.pdf.
-% Separate from paper/paper.tex (training-time locality, arXiv 2608.18261).
-% Every decode number traces to measurements/*verdict.json.
-% Do not cite 0.44 tok/s as this CPU stream stack.
+% Capacity-Law Serving of a 235B Mixture-of-Experts Model on 32 GB Host Memory
+% Compile: pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+% Companion: arXiv 2608.18261. Code: https://github.com/Shriniwas410/capacity-law-serving
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -39,13 +35,13 @@ University of Cumberlands, Williamsburg, USA\\
 \maketitle
 
 \begin{center}
-\fbox{\parbox{0.92\linewidth}{\small\textbf{Scope.} This manuscript is the
-measurement paper: traces, $U(k)$, mmap/\texttt{O\_DIRECT}, greedy
-0.29/0.38\,\tps{}.
-Paper~B is a speculation/engine \emph{draft}. It is \textbf{not} for arXiv
-until a 30B \texttt{-v} smoke restores $\alpha$ and 235B 12-slot decode
-beats F10b \texttt{-ub 8} parity. Paper~B is \textbf{not} this repository's
-PDF (\url{https://github.com/Shriniwas410/capacity-law-serving/blob/main/paper/paper.pdf}).}}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{Scope.} Measurement preprint:
+routing traces, the expert-union law $U(k)$, mmap vs.\ \texttt{O\_DIRECT},
+and greedy CPU-stream decode (0.29/0.38\,\tps{}).
+Speculative decoding and admission-engine wall-clock are a separate
+manuscript and are not claimed here.
+Code and traces:
+\url{https://github.com/Shriniwas410/capacity-law-serving}.}}
 \end{center}
 
 \begin{abstract}
