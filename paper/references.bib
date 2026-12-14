@@ -177,10 +177,14 @@
   primaryClass  = {cs.LG}
 }
 
-% verified_finding: Method -- expert-wise bitwidth adaptation plus an in-memory expert
-%   buffer that holds only hot experts; reports up to 2.77x inference speedup over STI (and
-%   1.19x-2.77x over baselines) with acceptable accuracy loss on edge devices.
-% source: local pdf refpdfs/2308.14352.pdf sha256:4e4b5cd9c73a; orig: chrome/curl, html-read (ar5iv.labs.arxiv.org/html/2308.14352)
+% verified_finding: "hot weights" are the NON-expert weights: EdgeMoE "permanently hosts all hot
+%   weights in memory since they are used per-token inference; while the rest of the memory budget is
+%   used as an expert buffer for the cold expert weights" (p1). It adapts expert bitwidth, predicts and
+%   preloads experts, and evicts from the expert buffer by "both the activation frequency and their
+%   relative positions" (p2). It finds preloading "hot" experts (a frequency-based cache) "not
+%   beneficial" (p3). Reports 1.19x-2.77x inference speedup (p2). (Corrected: the earlier note said the
+%   buffer "holds only hot experts", which inverts the paper.)
+% source: local pdf refpdfs/2308.14352.pdf sha256:4e4b5cd9c73a; orig: chrome/curl, html-read (ar5iv.labs.arxiv.org/html/2308.14352); verified_finding re-read from the full PDF text and corrected 2026-12-14
 @article{yi2023edgemoe,
   title   = {EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices},
   author  = {Yi, Rongjie and Guo, Liwei and Wei, Shiyun and Zhou, Ao and Wang, Shangguang and Xu, Mengwei},
@@ -1000,10 +1004,11 @@
 }
 
 % verified_finding: models MoE token routing as a congestion game with one effective parameter
-%   (congestion coefficient gamma_eff); tracking it across training checkpoints of two open MoE
-%   models reveals a three-phase trajectory ending in a stabilization phase where experts
-%   specialize under steady load balance. Supports our claim that experts co-adapt / differentiate
-%   during training.
+%   (gamma_eff). Across OLMoE-1B-7B checkpoints the trajectory is a surge, then "a stabilization
+%   phase where experts specialize under steady balance" (mid-training), then "a relaxation phase
+%   where the router trades balance for quality as experts differentiate" (late training); "early
+%   MoE training prioritizes balance while late training prioritizes quality" (p1). (Corrected: the
+%   earlier note said the trajectory ENDS in stabilization, which inverts the late phase.)
 % source: local pdf refpdfs/2604.04230.pdf sha256:c3311b9d5b34; FULL-PDF read.
 @article{mouzouni2026threephases,
   title   = {Three Phases of Expert Routing: How Load Balance Evolves During Mixture-of-Experts Training},
